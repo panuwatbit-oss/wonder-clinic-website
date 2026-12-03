@@ -14,6 +14,29 @@ async function render(path = "/") {
   );
 }
 
+test("renders expanded Discovery PICO content without changing other service pages", async () => {
+  const html = await (await render("/services/discovery-pico")).text();
+  for (const id of ["details", "pico-technology", "pico-concerns", "pico-modes", "pico-suitability", "pico-assessment", "pico-dark-spots", "pico-melasma", "pico-face", "pico-stretch-marks"]) {
+    assert.ok(html.includes(`id="${id}"`), id);
+  }
+  assert.match(html, /PicoBoost Technology/);
+  assert.match(html, /VarioPulse Technology/);
+  assert.match(html, /ไม่ได้ยืนยันว่าเครื่องของคลินิกรองรับทุกคุณสมบัติ/);
+  assert.match(html, /discovery-pico-derm-hero\.webp/);
+  assert.match(html, /หลังทำ Discovery PICO ต้องพักฟื้นหรือไม่/);
+  assert.doesNotMatch(await (await render("/services/oligio")).text(), /pico-technology/);
+});
+
+test("renders Quanta YAG article, legacy anchors, pricing and updated FAQ", async () => {
+  const html = await (await render("/services/yag-hair-removal")).text();
+  for (const id of ["details", "yag-technology", "yag-mechanism", "yag-areas", "yag-suitability", "yag-cycle", "yag-why-wonder", "yag-face", "yag-underarm", "yag-arms-legs", "yag-body", "yag-bikini-brazilian"]) {
+    assert.ok(html.includes(`id="${id}"`), id);
+  }
+  for (const text of ["Selective Photothermolysis", "Anagen Phase", "Catagen Phase", "Telogen Phase", "Zimmer Cryo 6", "2,990 บาท", "12 ครั้ง / ปี", "ทำ Quanta YAG Laser แล้วขนจะหายถาวรหรือไม่?"]) assert.ok(html.includes(text), text);
+  assert.doesNotMatch(html, /Long-pulsed Nd 1064/);
+  assert.doesNotMatch(await (await render("/services/discovery-pico")).text(), /id="yag-technology"/);
+});
+
 test("server-renders the Wonder Clinic review experience", async () => {
   const response = await render();
   assert.equal(response.status, 200);

@@ -1,4 +1,5 @@
 import { reviewGalleryItems } from "../review-data";
+import { yagContent } from "./yag-content-data";
 
 export type ServiceFaq = { question: string; answer: string };
 
@@ -57,11 +58,11 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     slug: "discovery-pico",
     eyebrow: "QUANTA SYSTEM · ITALY",
     title: "Discovery PICO",
-    highlight: "พลังงานแม่นยำสำหรับปัญหาผิวที่ต่างกัน",
-    summary: "Picosecond Laser จาก Quanta System ประเทศอิตาลี แพลตฟอร์มพลังงานสูงที่แพทย์สามารถเลือกความยาวคลื่น หัวเลเซอร์ และรูปแบบการส่งพลังงานให้เหมาะกับปัญหาแต่ละบริเวณ",
+    highlight: "ดูแลสีผิวและพื้นผิวอย่างตรงจุด",
+    summary: "เทคโนโลยี Picosecond Laser จากอิตาลี เพื่อการฟื้นฟูผิวให้ดูเรียบเนียน สีผิวสม่ำเสมอ พร้อมดูแลปัญหาผิวอย่างตรงจุด โดยเริ่มต้นจากการประเมินและวางแผนการรักษาโดยแพทย์",
     heroImage: "/media/services/discovery-pico-cover.webp",
-    machineImage: "/media/equipment/discovery-pico-official.webp",
-    machineAlt: "เครื่อง Discovery PICO จาก Quanta System",
+    machineImage: "/media/equipment/discovery-pico-derm-hero.webp",
+    machineAlt: "เครื่อง Discovery PICO Derm จาก Quanta System",
     imageSource: { label: "ภาพผลิตภัณฑ์จาก Quanta System", url: "https://www.quantasystem.com/us/laser/discovery-pico-series/" },
     badges: ["PICOSECOND ND:YAG", "532 · 1064 NM", "US FDA-CLEARED FAMILY"],
     pricing: [{ price: "1,990 บาท", detail: "ราคาเริ่มต้นของโปรแกรม Discovery PICO" }],
@@ -87,8 +88,12 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     afterCare: ["ใช้ผลิตภัณฑ์อ่อนโยนและหลีกเลี่ยงการขัดผิว", "ทาครีมกันแดดและลดการสัมผัสแดดโดยตรง", "ไม่แกะสะเก็ดหรือเกาบริเวณที่ระคายเคือง", "ติดต่อคลินิกหากมีอาการผิดปกติหรือรุนแรงขึ้น"],
     possibleResponses: ["แดงหรือรู้สึกร้อนชั่วคราว", "บวมเล็กน้อย", "ผิวแห้งหรือตกสะเก็ดบางจุด", "สีผิวเปลี่ยนชั่วคราว โดยเฉพาะเมื่อโดนแดด"],
     faqs: [
-      { question: "Discovery PICO ทำครั้งเดียวเห็นผลหรือไม่?", answer: "การตอบสนองขึ้นกับชนิดและความลึกของปัญหา บางคนสังเกตการเปลี่ยนแปลงได้หลังครั้งแรก แต่หลายปัญหาต้องทำต่อเนื่องและประเมินผลเป็นระยะ" },
-      { question: "ใช้รักษาฝ้าได้ทุกชนิดหรือไม่?", answer: "ฝ้ามีหลายชนิดและมีโอกาสกลับมาเป็นซ้ำ เลเซอร์ไม่ใช่คำตอบเดียวสำหรับทุกคน แพทย์ต้องประเมินร่วมกับพฤติกรรม แสงแดด และการดูแลผิวอื่น ๆ" },
+      { question: "Discovery PICO ช่วยลดฝ้าได้หรือไม่?", answer: "สามารถใช้เป็นหนึ่งในทางเลือกในการดูแลเม็ดสีบางประเภทได้ แต่ฝ้ามีหลายชนิดและมีโอกาสกลับเป็นซ้ำ แพทย์จึงต้องประเมินก่อนว่าการใช้เลเซอร์เหมาะสมหรือไม่" },
+      { question: "Discovery PICO ช่วยลดรอยดำจากสิวได้หรือไม่?", answer: "สามารถใช้ดูแลรอยดำหลังการอักเสบของสิวบางประเภทได้ โดยใช้พลังงานเลเซอร์มุ่งเป้าไปยังเม็ดสีส่วนเกิน ทั้งนี้ผลลัพธ์ขึ้นอยู่กับลักษณะของรอยดำและสภาพผิว" },
+      { question: "Discovery PICO ช่วยรักษาหลุมสิวได้หรือไม่?", answer: "สามารถใช้หัว Fractional เพื่อกระตุ้นกระบวนการฟื้นฟูผิวและการปรับโครงสร้างคอลลาเจน ช่วยดูแลหลุมสิวบางประเภทได้ แต่หลุมสิวแต่ละชนิดอาจต้องใช้วิธีรักษาที่แตกต่างกัน" },
+      { question: "Discovery PICO ทำให้ผิวเรียบเนียนขึ้นได้อย่างไร?", answer: "ระบบ Fractional สามารถสร้างจุดพลังงานขนาดเล็กบนผิว เพื่อกระตุ้นกระบวนการซ่อมแซมผิวและการปรับโครงสร้างคอลลาเจน ซึ่งอาจช่วยให้พื้นผิวดูเรียบเนียนขึ้นตามการตอบสนองของผิว" },
+      { question: "ต้องทำ Discovery PICO กี่ครั้งจึงจะเห็นผล?", answer: "จำนวนครั้งขึ้นอยู่กับปัญหาผิว ความลึกของเม็ดสี ลักษณะของหลุมสิว และการตอบสนองของแต่ละบุคคล แพทย์จะเป็นผู้ประเมินและกำหนดแผนการรักษาที่เหมาะสม" },
+      { question: "หลังทำ Discovery PICO ต้องพักฟื้นหรือไม่?", answer: "ขึ้นอยู่กับรูปแบบการรักษาและการตั้งค่าพลังงาน บางกรณีอาจมีรอยแดงหรือบวมชั่วคราว ขณะที่การรักษาด้วย Fractional อาจเกิดสะเก็ดเล็ก ๆ และต้องใช้เวลาในการฟื้นตัว ควรปฏิบัติตามคำแนะนำหลังการรักษาอย่างเคร่งครัด" },
       { question: "เครื่องของคลินิกมี 694 nm หรือไม่?", answer: "694 nm มีเฉพาะ Discovery PICO บางรุ่น จึงควรตรวจสอบป้ายรุ่นและ Certificate ของเครื่องในสาขาก่อนยืนยัน" },
     ],
     reviews: collectReviews("pico", 12),
@@ -98,8 +103,8 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     slug: "yag-hair-removal",
     eyebrow: "QUANTA YAG LASER · ZIMMER CRYO 6",
     title: "Quanta YAG Laser",
-    highlight: "เลเซอร์กำจัดขนพร้อมระบบลมเย็น",
-    summary: "Quanta YAG Laser ใช้แพลตฟอร์ม Light EVO จาก Quanta System ประเทศอิตาลี รองรับ Long-pulsed Nd:YAG 1064 nm สำหรับวางแผนลดเส้นขน และทำงานร่วมกับ Cryo 6 จาก Zimmer เพื่อช่วยลดอุณหภูมิผิวระหว่างทำ",
+    highlight: "เพื่อผิวเรียบเนียน ลดปัญหาขนกวนใจ",
+    summary: "เทคโนโลยีเลเซอร์กำจัดขน Long-pulsed Nd:YAG 1064 nm จาก Quanta System ประเทศอิตาลี พร้อมระบบลมเย็น Zimmer Cryo 6 เพื่อเพิ่มความสบายระหว่างรับบริการ",
     heroImage: "/media/services/yag-hair-removal-cover.webp",
     machineImage: "/media/equipment/quanta-light-evo-official.webp",
     machineAlt: "เครื่อง Quanta YAG Laser รุ่น Light EVO จาก Quanta System",
@@ -127,11 +132,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     beforeCare: ["งดถอนหรือแว็กซ์ก่อนทำตามระยะที่คลินิกแนะนำ", "โกนขนตามคำแนะนำโดยไม่ทำให้ผิวเป็นแผล", "หลีกเลี่ยงแดดจัดและการทำให้ผิวแทน", "แจ้งยาหรือผลิตภัณฑ์ที่ทำให้ไวต่อแสง"],
     afterCare: ["ประคบเย็นเมื่อรู้สึกร้อนหรือระคายเคือง", "หลีกเลี่ยงน้ำร้อน ซาวน่า และออกกำลังกายหนักในช่วงแรก", "ใช้ผลิตภัณฑ์อ่อนโยนและงดการขัดผิว", "ทากันแดดในบริเวณที่เปิดรับแสง"],
     possibleResponses: ["แดงรอบรูขุมขนชั่วคราว", "รู้สึกอุ่นหรือแสบเล็กน้อย", "บวมเล็กน้อย", "สีผิวเปลี่ยนชั่วคราวซึ่งพบได้แต่ไม่ใช่ทุกคน"],
-    faqs: [
-      { question: "เลเซอร์แล้วขนหายถาวรหรือไม่?", answer: "ควรสื่อว่าเป็นการลดเส้นขนระยะยาว ขนที่ขึ้นใหม่อาจบางและน้อยลง แต่ฮอร์โมน อายุ และวงจรเส้นขนทำให้บางคนต้องมีการดูแลเพิ่มเติม" },
-      { question: "ทำไมต้องทำหลายครั้ง?", answer: "เลเซอร์ตอบสนองได้ดีกับเส้นขนในระยะเจริญเติบโต แต่เส้นขนในบริเวณเดียวกันไม่ได้อยู่ในระยะเดียวกันทั้งหมด จึงต้องวางรอบการทำต่อเนื่อง" },
-      { question: "Cryo 6 เป็นเลเซอร์อีกเครื่องหรือไม่?", answer: "ไม่ใช่ Cryo 6 เป็นเครื่องส่งลมเย็นสำหรับช่วยลดอุณหภูมิผิวและเพิ่มความสบาย ใช้ร่วมกับเลเซอร์กำจัดขน" },
-    ],
+    faqs: yagContent.faqs,
     reviews: collectReviews("hair-removal", 12),
     caution: standardCaution,
   },

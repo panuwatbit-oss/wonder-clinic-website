@@ -2,6 +2,8 @@ import type { ServiceDetail } from "../services/service-detail-data";
 import { ServiceReviewGallery } from "./ServiceReviewGallery";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
+import { DiscoveryPicoContent } from "./DiscoveryPicoContent";
+import { QuantaYagContent } from "./QuantaYagContent";
 
 export function ServiceDetailPage({ service }: { service: ServiceDetail }) {
   const isInjectableDetail = ["botox", "filler", "skin-booster", "biostimulator"].includes(service.slug);
@@ -44,7 +46,7 @@ export function ServiceDetailPage({ service }: { service: ServiceDetail }) {
       {service.facts.map((fact, index) => <article key={fact.label}><span>0{index + 1} · {fact.label}</span><strong>{fact.value}</strong><p>{fact.detail}</p></article>)}
     </section>
 
-    <section className="page-section service-overview" id="details">
+    {service.slug === "discovery-pico" ? <DiscoveryPicoContent /> : service.slug === "yag-hair-removal" ? <QuantaYagContent /> : <><section className="page-section service-overview" id="details">
       <div><p className="eyebrow">HOW IT WORKS</p><h2>รู้จักเทคโนโลยี<br /><em>ก่อนตัดสินใจ</em></h2></div>
       <div>{service.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
     </section>
@@ -56,6 +58,8 @@ export function ServiceDetailPage({ service }: { service: ServiceDetail }) {
         <div className="area-panel"><p className="eyebrow">TREATMENT AREAS</p>{service.areas.map((area, index) => <span id={service.anchorIds?.areas?.[index]} key={area}>{area}</span>)}</div>
       </div>
     </section>
+
+    </>}
 
     <section className="service-process">
       <div className="page-heading"><div><p className="eyebrow">YOUR VISIT</p><h2>ขั้นตอนการดูแล<br /><em>อย่างเป็นระบบ</em></h2></div></div>

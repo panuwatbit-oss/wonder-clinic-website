@@ -1,6 +1,25 @@
 # The Wonder Clinic Website — Project Handoff
 
-อัปเดตล่าสุด: 1 สิงหาคม 2026
+อัปเดตล่าสุด: 3 ธันวาคม 2026
+
+## สถานะล่าสุด — อ่านส่วนนี้ก่อนข้อมูลเดิมด้านล่าง
+
+- Production หลัก: `https://thewonder-clinic.com` และ `https://www.thewonder-clinic.com`
+- Cloudflare account: **G I F T E D**, ID `24a15d0d1a21f561e2e791a1e9294e7b`; Worker: **wonder-clinic-website**
+- Domain zone ID: `79953b96161cb35308f4963a45bade4e`; routes: `thewonder-clinic.com/*` และ `www.thewonder-clinic.com/*`
+- บัญชี Chrome ที่ชื่อ Panuwat.bit ไม่ใช่บัญชีของโดเมนนี้ ห้ามแตะ Vive Clinic หรือโปรเจกต์อื่น
+- ก่อน deploy ตรวจ `wrangler whoami` และ routes อีกครั้ง ใช้ existing Worker ข้างต้น ห้าม deploy ด้วยชื่อ starter ใน generated config โดยไม่ override
+- ขั้นตอน deploy: build ด้วย `pnpm run build` แล้วใช้ `wrangler deploy --config dist/server/wrangler.json --name wonder-clinic-website --keep-vars --routes 'thewonder-clinic.com/*' 'www.thewonder-clinic.com/*'` โดยระบุบัญชีข้างต้นผ่าน `CLOUDFLARE_ACCOUNT_ID`
+- คำสั่งล่าสุดของผู้ใช้: ตรวจ UX/UI แล้วอนุมัติ commit, push และ deploy งานรอบนี้ การแก้รอบถัดไปให้ทำ Local ก่อนจนกว่าจะมีคำสั่งเผยแพร่
+- หน้าแรกคง CI และ Noto Sans Thai ใช้ Hero รุ่น v4, เนื้อหาจัดกึ่งกลางบนพื้นหลังเต็มความกว้าง, การ์ดบริการสีครีม และตัดส่วนบริการพื้นเข้มที่ซ้ำแล้ว (ข้อ 6–7 ด้านล่างเป็นข้อมูลเก่า)
+- Discovery PICO ใช้ภาพผู้ใช้แปลงจาก TIFF เป็น `public/media/equipment/discovery-pico-derm-hero.webp`; ไม่แก้ต้นฉบับหรือสร้างเครื่องใหม่
+- เนื้อหา PICO: `app/components/DiscoveryPicoContent.tsx`; เนื้อหา YAG: `app/components/QuantaYagContent.tsx` และ `app/services/yag-content-data.ts`
+- ทั้งสองหน้าจัดส่วนเนื้อหาพร้อมไอคอน SVG, สารบัญลิงก์ข้ามส่วน และรายละเอียดเปิด/ปิดด้วย native details; คงราคาและรีวิวเดิม
+- ชื่อทางเทคนิคใช้ Nd:YAG; Light EVO ใช้เฉพาะข้อมูลรุ่นเครื่อง ส่วนคุณสมบัติ PICO Series ต้องระบุว่าขึ้นกับรุ่น ไม่ยืนยันว่าเครื่องคลินิกมีครบทุกอย่าง
+- QA รอบนี้: ตรวจ PICO/YAG ที่ 360, 390, 768, 1024, 1440, 1920px; ตรวจหน้าอื่นร่วมด้วยบนมือถือ; เมนู, accordion/FAQ, ภาพรีวิวและคืน focus; 17 routes และ 102 media assets ผ่าน; build และ automated tests 8 รายการผ่าน
+- ข้อจำกัด: ทดสอบ responsive ผ่าน browser viewport ไม่ใช่อุปกรณ์จริง; `tsc --noEmit` พบข้อผิดพลาดเดิม `db/index.ts` หา type `cloudflare:workers` ไม่พบ (production Vinext build ผ่าน)
+
+ข้อมูลตั้งแต่หัวข้อ 1 เป็นต้นไปเป็นบันทึกเดิม ให้ยึดสถานะล่าสุดนี้เมื่อขัดกัน
 
 ## 1. เป้าหมายโครงการ
 

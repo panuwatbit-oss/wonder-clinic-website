@@ -412,3 +412,134 @@ body > main { width:100%; background:var(--paper); }
   .location,.page-hero,.service-detail-hero { padding-inline:var(--content-gutter); }
   .location-copy,.page-hero-copy,.service-detail-hero-copy { padding-inline:70px; }
 }
+.pico-content { color:#57534c; --pico-gold:#9b7a30; }
+.pico-content section[id],.pico-content article[id],.pico-content p[id] { scroll-margin-top:125px; }
+.pico-content h2 { font-size:clamp(28px,3.2vw,46px); line-height:1.35; letter-spacing:-.035em; color:#211d17; overflow-wrap:anywhere; }
+.pico-content h2 em { color:#b88b00; font-style:normal; }
+.pico-content h3 { font-size:24px; line-height:1.45; color:#211d17; overflow-wrap:anywhere; }
+.pico-content h4 { margin:8px 0 20px; font-size:17px; font-weight:500; line-height:1.6; color:#8b6b16; }
+.pico-content p:not(.eyebrow),.pico-content li { font-size:16px; line-height:1.95; }
+.pico-content p:not(.eyebrow) { margin:20px 0; }
+.pico-content ul { padding-left:24px; margin:20px 0 0; }
+.pico-content li { padding-left:4px; margin:8px 0; }
+.pico-content li::marker { color:#a78320; }
+.pico-reading > * { max-width:860px; margin-inline:auto; }
+.pico-reading > p:not(.eyebrow),.pico-reading > ul { margin-inline:auto; }
+.pico-reading > h2:not(:first-of-type) { margin-top:64px; }
+.pico-reading > h3 { margin-top:36px; }
+.pico-reading > .button { display:flex; width:fit-content; max-width:100%; margin-top:32px; white-space:normal; }
+.pico-jump-links { display:flex; flex-wrap:wrap; gap:10px; padding-block:24px; margin-block:28px; border-block:1px solid #ded6c7; }
+.pico-jump-links a { display:flex; align-items:center; min-height:44px; padding:10px 16px; border:1px solid #d1c7b5; border-radius:999px; color:#30291e; font-size:14px; }
+.pico-jump-links a:hover { background:#f0e8d6; }
+.pico-content a:focus-visible { outline:3px solid #9b7613; outline-offset:4px; }
+.pico-technology,.pico-suitability { background:#f7f2e7; }
+.pico-detail-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-top:40px; }
+.pico-detail-grid article { min-width:0; padding:32px; border:1px solid #ded6c7; border-radius:18px; background:#fffdf8; }
+.pico-number { display:block; margin-bottom:20px; color:#a78320; font-size:14px; font-weight:700; letter-spacing:.12em; }
+.pico-english { display:block; margin-top:8px; color:#81745d; font-size:14px; overflow-wrap:anywhere; }
+.pico-content .pico-note { padding:20px 24px; border-left:3px solid #b88b00; background:#eee8da; }
+.pico-content .pico-source { font-size:13px; }
+.pico-source a { text-decoration:underline; text-underline-offset:4px; }
+@media (max-width:760px) {
+  .pico-detail-grid { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .pico-detail-grid article { padding:24px; }
+  .pico-content h3 { font-size:22px; }
+  .pico-content .pico-note { padding:18px; }
+  .pico-jump-links a { font-size:13px; padding:10px 13px; }
+}
+
+/* Shared editorial layout for the detailed PICO and YAG content. */
+.pico-content .page-section { padding-block:88px; }
+.pico-content h2 { font-size:clamp(28px,2.8vw,42px); letter-spacing:-.025em; }
+.pico-content h3 { margin:0; font-size:22px; font-weight:600; }
+.pico-content p:not(.eyebrow),.pico-content li { line-height:1.85; }
+.pico-icon { display:block; width:28px; height:28px; flex-shrink:0; }
+.pico-icon-badge { display:inline-flex; align-items:center; justify-content:center; width:56px; height:56px; flex-shrink:0; border:1px solid #dfd2b5; border-radius:16px; background:#f5efdf; color:var(--pico-gold); }
+.pico-content .pico-intro { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:40px 72px; }
+.pico-intro > * { max-width:none; width:100%; min-width:0; }
+.pico-intro-heading { padding-top:16px; }
+.pico-content .pico-intro-copy > p:first-child { margin-top:0; font-size:18px; color:#302b24; }
+.pico-benefits { display:grid; gap:18px; margin-top:36px; padding-top:28px; border-top:1px solid #ded6c7; }
+.pico-benefits span { display:flex; align-items:center; gap:14px; font-size:15px; }
+.pico-benefits svg { width:24px; height:24px; color:var(--pico-gold); }
+.pico-intro .pico-jump-links { grid-column:1/-1; margin:0; padding:20px 0; justify-content:center; border-bottom:0; gap:12px; }
+.pico-jump-links a { border-color:transparent; border-radius:6px; color:#75613b; background:#f4efe4; }
+.pico-definition { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:64px; padding:48px; background:#f5f0e5; border-radius:24px; }
+.pico-definition-heading .pico-icon-badge { margin-bottom:24px; background:#fffdf7; }
+.pico-definition-heading h2 { font-size:32px; }
+.pico-definition > div:last-child p:first-child { margin-top:0; }
+.pico-definition > div:last-child p:last-child { margin-bottom:0; }
+.pico-content .pico-technology { background:#201d17; color:#d2ccbf; }
+.pico-technology h2,.pico-technology h3 { color:#fffdf7; }
+.pico-technology h2 em,.pico-technology .eyebrow { color:#d5bb79; }
+.pico-content .pico-technology .pico-note { max-width:880px; background:transparent; border-color:#8c7443; padding:0 0 0 20px; color:#bdb6a9; font-size:14px; margin-top:28px; }
+.pico-detail-grid { gap:24px; align-items:start; }
+.pico-detail-grid article { padding:32px; border-radius:16px; box-shadow:none; }
+.pico-technology .pico-detail-grid article { background:#2a261f; border-color:#494135; }
+.pico-card-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
+.pico-card-top .pico-number { margin:0; color:#95846a; font-size:13px; }
+.pico-technology .pico-icon-badge { background:#332d22; border-color:#655331; color:#d5bb79; }
+.pico-technology h4 { color:#d5bb79; font-size:15px; margin:8px 0 20px; }
+.pico-detail-grid article > p { font-size:15px; }
+.pico-content .pico-source { margin-top:28px; color:#a99f8e; }
+.pico-source a { color:#d5bb79; }
+.pico-read-more { margin-top:24px; border-top:1px solid #ded6c7; }
+.pico-read-more summary { display:flex; align-items:center; justify-content:space-between; gap:16px; list-style:none; min-height:54px; padding-top:10px; cursor:pointer; color:#82662c; font-size:14px; font-weight:500; }
+.pico-read-more summary::-webkit-details-marker { display:none; }
+.pico-read-more summary span { font-size:22px; transition:transform .2s ease; }
+.pico-read-more[open] summary span { transform:rotate(45deg); }
+.pico-read-more summary:focus-visible { outline:2px solid #b89950; outline-offset:5px; }
+.pico-technology .pico-read-more { border-color:#494135; }
+.pico-technology .pico-read-more summary { color:#d5bb79; }
+.pico-content .pico-read-more p,.pico-content .pico-read-more li { font-size:15px; }
+.pico-read-more > div > p:last-child { margin-bottom:0; }
+.pico-content .pico-section-lead { max-width:640px; color:#817867; }
+.pico-concern-title { display:flex; align-items:center; gap:18px; }
+.pico-concern-title .pico-icon-badge { width:48px; height:48px; border-radius:50%; }
+.pico-concern-title h3 { font-size:21px; }
+.pico-english { font-size:12px; margin-top:4px; }
+.pico-content #pico-modes { border-top:1px solid #ded6c7; }
+.pico-mode-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; margin-block:32px; }
+.pico-mode-grid article { padding:28px; border-left:2px solid #bea363; background:#f6f1e7; }
+.pico-mode-grid svg { color:var(--pico-gold); margin-bottom:20px; }
+.pico-mode-grid h3 { font-size:21px; }
+.pico-content .pico-mode-grid p { font-size:15px; margin-bottom:0; }
+.pico-content .pico-wavelengths { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; padding:0; list-style:none; }
+.pico-content .pico-wavelengths li { margin:0; padding:20px; border:1px solid #ded6c7; border-radius:10px; color:#8c794c; }
+.pico-wavelengths strong { font-size:30px; font-weight:500; color:#211d17; }
+.pico-wavelengths small { display:block; font-size:12px; }
+.pico-suitability > ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 28px; list-style:none; padding:0; margin-block:32px; }
+.pico-suitability > ul li { position:relative; margin:0; padding:14px 16px 14px 42px; background:#fffdf7; border-radius:8px; font-size:15px; }
+.pico-suitability > ul li::before { content:"✓"; position:absolute; left:16px; color:#9b7a30; }
+.pico-content #pico-assessment > h3 { border-top:1px solid #ded6c7; padding-top:36px; }
+.yag-content .yag-step-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; align-items:stretch; }
+.yag-content .yag-step-grid article { padding:24px; }
+.yag-content .yag-cycle-grid { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; }
+.yag-content #yag-areas { border-top:1px solid var(--line); }
+.yag-cycle-notes { max-width:860px; margin:32px auto 0; }
+.yag-booking-link { margin-top:32px; white-space:normal; }
+.yag-content .pico-technology article .pico-note { margin-top:20px; font-size:14px; }
+@media (max-width:1100px) { .yag-content .yag-step-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:900px) {
+  .pico-content .pico-intro,.pico-definition { grid-template-columns:minmax(0,1fr); gap:28px; }
+  .pico-benefits { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:24px; }
+  .pico-benefits span { flex-direction:column; align-items:flex-start; gap:10px; }
+}
+@media (max-width:760px) {
+  .pico-content .page-section { padding-block:56px; }
+  .pico-content h2 { font-size:29px; }
+  .pico-content .pico-intro { gap:28px; }
+  .pico-definition { padding:26px 22px; border-radius:16px; }
+  .pico-definition-heading h2 { font-size:28px; }
+  .pico-benefits span { font-size:12px; }
+  .pico-intro .pico-jump-links { justify-content:flex-start; gap:8px; }
+  .pico-detail-grid article { padding:24px; }
+  .pico-mode-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .pico-concern-title { gap:12px; }
+  .pico-concern-title h3 { font-size:20px; }
+  .pico-content .pico-wavelengths { gap:8px; }
+  .pico-content .pico-wavelengths li { padding:14px 10px; font-size:12px; }
+  .pico-wavelengths strong { display:block; font-size:25px; }
+  .pico-suitability > ul { grid-template-columns:minmax(0,1fr); }
+  .yag-content .yag-step-grid,.yag-content .yag-cycle-grid { grid-template-columns:minmax(0,1fr); }
+}
